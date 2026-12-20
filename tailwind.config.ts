@@ -1,0 +1,138 @@
+import { nextui } from '@nextui-org/react';
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['var(--font-body)', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'Cambria', 'serif'],
+      },
+      backgroundImage: {
+        'dark-gradient': 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)'
+      }
+    },
+  },
+  darkMode: 'class',
+  plugins: [
+    nextui({
+      themes: {
+        light: {
+          colors: {
+            background: '#F3F5F2',
+            foreground: '#0F1F1C',
+            divider: 'rgba(15, 31, 28, 0.12)',
+            focus: '#0B7F70',
+            content1: '#FFFFFF',
+            content2: '#F1F5F3',
+            content3: '#E5ECE9',
+            content4: '#D6E0DC',
+            default: {
+              50: '#F5F7F6',
+              100: '#EBEFED',
+              200: '#DDE3E1',
+              300: '#C7D0CD',
+              400: '#A3AFAB',
+              500: '#7B8984',
+              600: '#5C6A65',
+              700: '#46524E',
+              800: '#2F3935',
+              900: '#1C2420',
+              foreground: '#0F1F1C',
+              DEFAULT: '#DDE3E1',
+            },
+            primary: {
+              50: '#ECFAF7',
+              100: '#D0F2EC',
+              200: '#A3E4D9',
+              300: '#6FD0C2',
+              400: '#3BB5A5',
+              500: '#1A9A8A',
+              600: '#0B7F70',
+              700: '#0A665B',
+              800: '#0B514A',
+              900: '#0B433E',
+              foreground: '#FFFFFF',
+              DEFAULT: '#0B7F70',
+            },
+            secondary: {
+              50: '#FFF3EC',
+              100: '#FFE2D1',
+              200: '#FFC4A3',
+              300: '#FF9F6B',
+              400: '#F47A3A',
+              500: '#DB5A1D',
+              600: '#C2410C',
+              700: '#9C3409',
+              800: '#7A2A09',
+              900: '#5C2008',
+              foreground: '#FFFFFF',
+              DEFAULT: '#C2410C',
+            },
+          },
+        },
+        dark: {
+          colors: {
+            background: '#0A1210',
+            foreground: '#E8F0ED',
+            divider: 'rgba(232, 240, 237, 0.12)',
+            focus: '#34D3BE',
+            content1: '#121C19',
+            content2: '#19241F',
+            content3: '#22302B',
+            content4: '#2C3B36',
+            default: {
+              50: '#151C1A',
+              100: '#1D2624',
+              200: '#2A3532',
+              300: '#3A4642',
+              400: '#55635E',
+              500: '#7C8B86',
+              600: '#A1AEAA',
+              700: '#C5CFCB',
+              800: '#E0E7E4',
+              900: '#F2F6F4',
+              foreground: '#E8F0ED',
+              DEFAULT: '#2A3532',
+            },
+            primary: {
+              50: '#07312C',
+              100: '#0A423C',
+              200: '#0D5A52',
+              300: '#11776C',
+              400: '#17958A',
+              500: '#22B5A6',
+              600: '#34D3BE',
+              700: '#6BE2D2',
+              800: '#A4EFE5',
+              900: '#D6F8F3',
+              foreground: '#04201C',
+              DEFAULT: '#34D3BE',
+            },
+            secondary: {
+              50: '#3A1503',
+              100: '#5A2005',
+              200: '#7E2D08',
+              300: '#A63D0C',
+              400: '#D4551A',
+              500: '#F2702F',
+              600: '#FF9A5C',
+              700: '#FFB88C',
+              800: '#FFD4B8',
+              900: '#FFEBDD',
+              foreground: '#2B1100',
+              DEFAULT: '#FF9A5C',
+            },
+          },
+        },
+      },
+    }),
+  ],
+};
+export default config;
