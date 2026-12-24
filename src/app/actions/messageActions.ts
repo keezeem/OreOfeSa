@@ -29,7 +29,7 @@ export async function createMessage(recipientUserId: string, data: MessageSchema
 
         const messageDto = mapMessageToMessageDto(message);
 
-        await pusherServer.trigger(createChatId(userId, recipientUserId), 'message:new', messageDto);
+        await pusherServer.trigger(`private-${createChatId(userId, recipientUserId)}`, 'message:new', messageDto);
         await pusherServer.trigger(`private-${recipientUserId}`, 'message:new', messageDto);
 
         return { status: 'success', data: messageDto }
@@ -90,7 +90,7 @@ export async function getMessageThread(recipientId: string) {
             // Pusher failure should not prevent messages from loading.
             try {
                 await pusherServer.trigger(
-                    createChatId(recipientId, userId),
+                    `private-${createChatId(recipientId, userId)}`,
                     'messages:read',
                     readMessageIds
                 );

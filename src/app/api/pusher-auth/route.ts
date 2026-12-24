@@ -1,5 +1,5 @@
 import { auth } from '@/auth';
-import { pusherServer } from '@/lib/schemas/pusher';
+import { pusherServer } from "@/lib/pusher";
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {

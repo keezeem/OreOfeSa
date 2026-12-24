@@ -9,7 +9,7 @@ import { generateToken, getTokenByToken } from '@/lib/tokens';
 import { ActionResult } from '@/types';
 import { TokenType, User } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import AuthError from 'next-auth'
+import { AuthError } from "next-auth";
 
 export async function signInUser(data: LoginSchema): Promise<ActionResult<string>> {
     try {

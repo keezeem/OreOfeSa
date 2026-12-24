@@ -49,8 +49,8 @@ export default function MessageList({initialMessages, currentUserId, chatId, pee
     }, []);
 
     useEffect(() => {
-        const channel = pusherClient.subscribe(chatId);
-
+        const channel = pusherClient.subscribe(`private-${chatId}`);
+        
         channel.bind('message:new', handleNewMessage);
         channel.bind('messages:read', handleReadMessages);
 
