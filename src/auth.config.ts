@@ -1,39 +1,47 @@
-import Credentials from "next-auth/providers/credentials"
-import Google from "next-auth/providers/google"
-import Github from "next-auth/providers/github"
 
-import type { NextAuthConfig } from "next-auth"
-import { loginSchema } from './lib/schemas/loginSchema'
-import { getUserByEmail } from './app/actions/authActions';
-import { compare } from 'bcryptjs';
+import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
+import Github from "next-auth/providers/github";
+import type { NextAuthConfig } from "next-auth";
+import { loginSchema } from "./lib/schemas/loginSchema";
+import { prisma } from "./lib/prisma";
+import { compare } from "bcryptjs";
 
 export default {
   providers: [
     Google({
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
+
     Github({
-      clientId: process.env.GITHUB_CLIENT_ID,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET
+      clientId: process.env.GITHUB_CLIENT_ID!,
+      clientSecret: process.env.GITHUB_CLIENT_SECRET!,
     }),
+
     Credentials({
-      name: 'credentials',
+      name: "credentials",
       async authorize(creds) {
         const validated = loginSchema.safeParse(creds);
 
-        if (validated.success) {
-          const { email, password } = validated.data;
+        if (!validated.success) return null;
 
-          const user = await getUserByEmail(email);
+        const { email, password } = validated.data;
 
-          if (!user || !user.passwordHash || !(await compare(password, user.passwordHash))) return null;
+        const user = await prisma.user.findUnique({
+          where: { email },
+        });
 
-          return user;
+        if (
+          !user ||
+          !user.passwordHash ||
+          !(await compare(password, user.passwordHash))
+        ) {
+          return null;
         }
 
-        return null;
-      }
-    })
+        return user;
+      },
+    }),
   ],
-} satisfies NextAuthConfig
+} satisfies NextAuthConfig;

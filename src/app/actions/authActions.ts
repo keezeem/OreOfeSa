@@ -34,10 +34,10 @@ export async function signInUser(data: LoginSchema): Promise<ActionResult<string
 
         return { status: 'success', data: 'Logged in' }
     } catch (error) {
-        console.log(error);
+        console.error("LOGIN ERROR:", error);
         if (error instanceof Error) { 
             if (error instanceof AuthError) {
-                switch (error.message) { 
+                switch (error.type) { 
                     case 'CredentialsSignin':
                         return { status: 'error', error: 'Invalid credentials' };
                     default:
