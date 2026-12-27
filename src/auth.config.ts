@@ -1,13 +1,13 @@
-
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import Github from "next-auth/providers/github";
 import type { NextAuthConfig } from "next-auth";
+
 import { loginSchema } from "./lib/schemas/loginSchema";
 import { prisma } from "./lib/prisma";
 import { compare } from "bcryptjs";
 
-export default {
+const authConfig = {
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -21,10 +21,13 @@ export default {
 
     Credentials({
       name: "credentials",
+
       async authorize(creds) {
         const validated = loginSchema.safeParse(creds);
 
-        if (!validated.success) return null;
+        if (!validated.success) {
+          return null;
+        }
 
         const { email, password } = validated.data;
 
@@ -32,16 +35,30 @@ export default {
           where: { email },
         });
 
-        if (
-          !user ||
-          !user.passwordHash ||
-          !(await compare(password, user.passwordHash))
-        ) {
+        if (!user || !user.passwordHash) {
           return null;
         }
 
-        return user;
+        const passwordMatches = await compare(
+          password,
+          user.passwordHash
+        );
+
+        if (!passwordMatches) {
+          return null;
+        }
+
+        return {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          image: user.image,
+          profileComplete: user.profileComplete,
+          role: user.role,
+        };
       },
     }),
   ],
 } satisfies NextAuthConfig;
+
+export default authConfig;
