@@ -35,20 +35,26 @@ export async function signInUser(data: LoginSchema): Promise<ActionResult<string
         return { status: 'success', data: 'Logged in' }
     } catch (error) {
         console.error("LOGIN ERROR:", error);
-        if (error instanceof Error) { 
-            if (error instanceof AuthError) {
-                switch (error.type) { 
-                    case 'CredentialsSignin':
-                        return { status: 'error', error: 'Invalid credentials' };
-                    default:
-                        return { status: 'error', error: 'Something went wrong' };
-                }
-            } else {
-                return { status: 'error', error: 'Unknown error occurred' };
+         if (error instanceof AuthError) {
+            switch (error.message) {
+                case "CredentialsSignin":
+                    return {
+                        status: "error",
+                        error: "Invalid credentials"
+                    };
+
+                default:
+                    return {
+                        status: "error",
+                        error: "Authentication failed"
+                    };
             }
-        } else {
-            return { status: 'error', error: 'Something else went wrong' };
         }
+
+        return {
+            status: "error",
+            error: "Something went wrong"
+        };
         
     }
 }
